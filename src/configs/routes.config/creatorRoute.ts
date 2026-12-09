@@ -26,6 +26,10 @@ const creatorRoute: Routes = {
         key: 'creator.linkInBio.analytics',
         authority: [ADMIN, USER],
     },
+    '/admin': {
+        key: 'admin.dashboard',
+        authority: [ADMIN],
+    },
 }
 
 export default creatorRoute

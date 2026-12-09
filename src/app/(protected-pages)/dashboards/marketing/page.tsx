@@ -4,6 +4,8 @@ import AdsPerformance from './_components/AdsPerformance'
 import LeadPerformance from './_components/LeadPerformance'
 import getMarketingDashboard from '@/server/actions/getMarketingDashboard'
 
+export const dynamic = 'force-dynamic'
+
 export default async function Page() {
     const data = await getMarketingDashboard()
 

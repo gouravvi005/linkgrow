@@ -33,9 +33,9 @@ const CustomerDemographic = ({ data = [] }: CustomerDemographicProps) => {
 
     return (
         <Card>
-            <h4>Top countries</h4>
+            <h4>Audience by Country</h4>
             <div className="flex flex-col xl:flex-row items-center gap-4 mt-4">
-                <div className="px-4 flex flex-col justify-center flex-1 w-full">
+                <div className="px-0 sm:px-4 flex flex-col justify-center flex-1 w-full">
                     <RegionMap
                         data={data}
                         valueSuffix="%"

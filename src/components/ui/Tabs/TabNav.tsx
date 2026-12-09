@@ -36,8 +36,12 @@ const TabNav = (props: TabNavProps) => {
         'tab-nav',
         `tab-nav-${variant}`,
         isSelected && `tab-nav-active text-primary`,
-        isSelected && variant === 'underline' && `border-primary`,
-        isSelected && variant === 'pill' && `bg-primary text-neutral`,
+        isSelected &&
+            variant === 'underline' &&
+            `bg-white dark:bg-gray-900 shadow-sm ring-1 ring-emerald-500/25`,
+        isSelected &&
+            variant === 'pill' &&
+            `bg-gradient-to-r from-emerald-500 to-green-500 text-neutral shadow-md shadow-emerald-500/25`,
         disabled && 'tab-nav-disabled',
         !disabled && !isSelected && `hover:text-primary`,
         className,

@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation'
 import toast from '@/components/ui/toast'
 import Notification from '@/components/ui/Notification'
 import { apiSignUp } from '@/services/AuthService'
+import handleOauthSignIn from '@/server/actions/auth/handleOauthSignIn'
 import { Button } from '@/components/landing/ui/button'
 
 type SignUpFormSchema = {
@@ -100,15 +101,15 @@ const SignUpClient = () => {
                 <div className="grid grid-cols-2 gap-4">
                     <button
                         type="button"
-                        onClick={() => {}}
-                        className="h-14 rounded-2xl bg-slate-55 bg-slate-50 border border-slate-100 flex items-center justify-center gap-3 font-black text-xs text-slate-600 hover:bg-white hover:border-brand/20 transition-all group uppercase tracking-widest"
+                        onClick={() => handleOauthSignIn('google')}
+                        className="h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center gap-3 font-black text-xs text-slate-600 hover:bg-white hover:border-brand/20 transition-all group uppercase tracking-widest"
                     >
                         <Icon icon="simple-icons:google" className="h-4 w-4 text-slate-400 group-hover:text-brand" />
                         Google
                     </button>
                     <button
                         type="button"
-                        onClick={() => {}}
+                        onClick={() => handleOauthSignIn('github')}
                         className="h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center gap-3 font-black text-xs text-slate-600 hover:bg-white hover:border-brand/20 transition-all group uppercase tracking-widest"
                     >
                         <Icon icon="simple-icons:github" className="h-4 w-4 text-slate-400 group-hover:text-black" />

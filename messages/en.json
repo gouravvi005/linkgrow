@@ -219,6 +219,7 @@
         },
         "adminPanel": {
             "title": "Admin Panel",
+            "dashboard": "Admin Dashboard",
             "userList": "User List",
             "workspaceList": "Workspace List",
             "settings": "Admin Settings"

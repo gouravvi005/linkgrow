@@ -1,14 +1,22 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { Badge } from '@/components/landing/ui/badge'
 import { Button } from '@/components/landing/ui/button'
 import { CTA } from '@/components/landing/home/CTA'
-import { cn } from '@/lib/utils'
 import Link from 'next/link'
 
 export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubmitted(true)
+    e.currentTarget.reset()
+  }
+
   return (
     <>
       {/* Hero Section */}
@@ -54,7 +62,13 @@ export default function ContactPage() {
                   </h2>
                 </div>
 
-                <form className="space-y-12" onSubmit={(e) => e.preventDefault()}>
+                <form className="space-y-12" onSubmit={handleSubmit}>
+                  {submitted && (
+                    <div className="rounded-2xl border border-brand/20 bg-brand/5 px-6 py-4 text-sm font-bold text-brand flex items-center gap-3">
+                      <Icon icon="lucide:check-circle-2" className="h-5 w-5 shrink-0" />
+                      <span>Thanks! We received your message and will reply shortly.</span>
+                    </div>
+                  )}
                   <div className="grid md:grid-cols-2 gap-12">
                     <div className="relative group">
                       <input
@@ -68,7 +82,7 @@ export default function ContactPage() {
                         htmlFor="name"
                         className="absolute left-0 top-4 text-xl font-bold text-slate-300 pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-sm peer-focus:text-brand peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-sm"
                       >
-                        What's your name?
+                        What&apos;s your name?
                       </label>
                     </div>
                     <div className="relative group">
@@ -92,9 +106,10 @@ export default function ContactPage() {
                     <select
                       id="source"
                       required
-                      className="peer w-full bg-transparent border-b-2 border-slate-100 py-4 font-bold text-xl focus:border-brand outline-none transition-all appearance-none text-slate-300 focus:text-foreground"
+                      defaultValue=""
+                      className="peer w-full bg-transparent border-b-2 border-slate-100 py-4 font-bold text-xl focus:border-brand outline-none transition-all appearance-none text-slate-400 focus:text-foreground valid:text-foreground"
                     >
-                      <option value="" disabled selected>Where did you find us?</option>
+                      <option value="" disabled>Where did you find us?</option>
                       <option value="instagram">Instagram</option>
                       <option value="twitter">Twitter / X</option>
                       <option value="linkedin">LinkedIn</option>
@@ -127,7 +142,7 @@ export default function ContactPage() {
                     </label>
                   </div>
 
-                  <Button className="h-20 px-16 rounded-full bg-slate-900 text-white hover:bg-brand hover:scale-105 transition-all text-xl font-black shadow-2xl">
+                  <Button type="submit" className="h-20 px-16 rounded-full bg-slate-900 text-white hover:bg-brand hover:scale-105 transition-all text-xl font-black shadow-2xl">
                     Push to Connect
                     <Icon icon="lucide:arrow-up-right" className="ml-2 h-6 w-6" />
                   </Button>

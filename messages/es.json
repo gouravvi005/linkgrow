@@ -218,6 +218,13 @@
         "account": {
             "title": "Cuenta",
             "logout": "Cerrar sesion"
+        },
+        "adminPanel": {
+            "title": "Panel de Administración",
+            "dashboard": "Panel Admin",
+            "userList": "Lista de Usuarios",
+            "workspaceList": "Espacios de Trabajo",
+            "settings": "Configuración Admin"
         }
     }
 }

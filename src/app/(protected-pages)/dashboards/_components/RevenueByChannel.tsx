@@ -74,8 +74,8 @@ const RevenueByChannel = ({ data }: RevenueByChannelProps) => {
 
     return (
         <Card>
-            <div className="flex items-center justify-between mb-4">
-                <h4>Channel revenue</h4>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h4>Revenue by Growth Channel</h4>
                 <Select
                     instanceId="channel-revenue-period"
                     className="w-[120px]"
@@ -105,45 +105,45 @@ const RevenueByChannel = ({ data }: RevenueByChannelProps) => {
             <div className="flex items-center gap-1 mt-6">
                 <Bar
                     percent={currentPeriod.percentage.onlineStore}
-                    className="bg-sky-200 dark:opacity-70"
+                    className="bg-emerald-500 dark:opacity-85"
                 />
                 <Bar
                     percent={currentPeriod.percentage.physicalStore}
-                    className="bg-emerald-200 dark:opacity-70"
+                    className="bg-lime-400 dark:opacity-85"
                 />
                 <Bar
                     percent={currentPeriod.percentage.socialMedia}
-                    className="bg-orange-200 dark:opacity-70"
+                    className="bg-teal-500 dark:opacity-85"
                 />
             </div>
-            <div className="bg-gray-100 dark:bg-gray-900 rounded-xl p-4 mt-8">
-                <div className="grid grid-cols-3">
+            <div className="bg-emerald-50/55 dark:bg-emerald-950/25 border border-emerald-900/10 dark:border-emerald-500/15 rounded-2xl p-3 sm:p-4 mt-8">
+                <div className="grid grid-cols-3 gap-2">
                     <DisplayColumn
                         icon={<TbShoppingCart />}
-                        label="Online store"
+                        label="Bio Page"
                         value={
                             currentPeriod.value /
                             (currentPeriod.percentage.onlineStore || 1)
                         }
-                        iconClass="bg-sky-200 dark:opacity-70"
+                        iconClass="bg-emerald-200 dark:opacity-85"
                     />
                     <DisplayColumn
                         icon={<TbBuildingStore />}
-                        label="Physical store"
+                        label="WhatsApp"
                         value={
                             currentPeriod.value /
                             (currentPeriod.percentage.physicalStore || 1)
                         }
-                        iconClass="bg-emerald-200 dark:opacity-70"
+                        iconClass="bg-lime-200 dark:opacity-85"
                     />
                     <DisplayColumn
                         icon={<TbDeviceMobileMessage />}
-                        label="Social Media"
+                        label="Social Direct"
                         value={
                             currentPeriod.value /
                             (currentPeriod.percentage.socialMedia || 1)
                         }
-                        iconClass="bg-orange-200 dark:opacity-70"
+                        iconClass="bg-teal-200 dark:opacity-85"
                     />
                 </div>
             </div>

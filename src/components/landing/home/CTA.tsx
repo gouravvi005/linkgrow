@@ -18,7 +18,7 @@ export function CTA() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-7xl rounded-[4rem] bg-slate-950 px-8 py-24 text-center text-white relative overflow-hidden shadow-[0_48px_96px_-24px_rgba(0,0,0,0.5)]"
+        className="mx-auto max-w-7xl rounded-[2.5rem] sm:rounded-[4rem] bg-slate-950 px-6 py-16 sm:px-8 sm:py-24 text-center text-white relative overflow-hidden shadow-[0_48px_96px_-24px_rgba(0,0,0,0.5)]"
       >
         {/* Animated Orbs inside the card */}
         <div className="absolute top-[-10%] right-[-10%] h-[400px] w-[400px] rounded-full bg-brand/20 blur-[100px] animate-pulse" />
@@ -38,7 +38,7 @@ export function CTA() {
             </Badge>
           </motion.div>
 
-          <h2 className="text-5xl sm:text-7xl font-black tracking-tight leading-[0.9] mb-10 text-white">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[0.9] mb-10 text-white">
             Ready to grow your <br />
             <span className="text-gradient drop-shadow-2xl">audience?</span>
           </h2>
@@ -50,8 +50,9 @@ export function CTA() {
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
             <Button
+              href="/sign-up"
               size="lg"
-              className="group relative rounded-full px-16 h-16 text-xl font-black bg-brand text-white hover:bg-brand/90 shadow-[0_20px_40px_-10px_rgba(34,197,94,0.5)] transition-all hover:scale-105 active:scale-95 overflow-hidden"
+              className="group relative w-full sm:w-auto rounded-full px-8 sm:px-14 h-14 sm:h-16 text-base sm:text-xl font-black bg-brand text-white hover:bg-brand/90 shadow-[0_20px_40px_-10px_rgba(34,197,94,0.5)] transition-all hover:scale-105 active:scale-95 overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Get Started Now
@@ -61,9 +62,10 @@ export function CTA() {
             </Button>
 
             <Button
+              href="/contact"
               variant="outline"
               size="lg"
-              className="rounded-full px-16 h-16 text-xl font-bold border-white/10 text-white hover:bg-white/5 backdrop-blur-sm transition-all"
+              className="w-full sm:w-auto rounded-full px-8 sm:px-14 h-14 sm:h-16 text-base sm:text-xl font-bold border-white/10 text-white hover:bg-white/5 backdrop-blur-sm transition-all"
             >
               Talk to Sales
             </Button>

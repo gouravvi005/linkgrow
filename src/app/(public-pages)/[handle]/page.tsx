@@ -4,7 +4,7 @@ import React, { use } from 'react'
 import useSWR from 'swr'
 import Image from 'next/image'
 import { apiGetProfile } from '@/services/ProfileService'
-import { ExternalLink, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { ExternalLink, Sparkles, ShieldCheck } from 'lucide-react'
 
 interface PublicBioProfile {
     id: string
@@ -82,7 +82,7 @@ export default function PublicProfilePage({ params }: { params: Promise<{ handle
     const ts = profile.themeSettings || FALLBACK_PUBLIC_PROFILE.themeSettings!
 
     const getButtonStyleClasses = () => {
-        let classes = 'transition-all duration-200 hover:scale-[1.02] flex items-center justify-between font-medium w-full text-center border '
+        let classes = 'group transition-all duration-200 hover:scale-[1.02] flex items-center justify-between font-medium w-full text-center border '
         if (ts.buttonStyle === 'glass') {
             classes += 'bg-white/10 backdrop-blur-md border-white/20 hover:bg-white/20 '
         } else if (ts.buttonStyle === 'outline') {

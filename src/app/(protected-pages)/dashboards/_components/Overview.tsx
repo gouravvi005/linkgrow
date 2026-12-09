@@ -123,8 +123,8 @@ const Overview = ({ data }: StatisticGroupsProps) => {
 
     return (
         <Card>
-            <div className="flex items-center justify-between">
-                <h4>Overview</h4>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4>Creator Growth Overview</h4>
                 <Select
                     instanceId="overview-period"
                     className="w-[120px]"
@@ -142,10 +142,10 @@ const Overview = ({ data }: StatisticGroupsProps) => {
                     }}
                 />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-2xl p-3 bg-gray-100 dark:bg-gray-700 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-3xl p-3 bg-emerald-50/55 dark:bg-emerald-950/25 border border-emerald-900/10 dark:border-emerald-500/15 mt-4">
                 {data.totalProfit && (
                     <StatisticCard
-                        title="Total profit"
+                        title="Link Revenue"
                         value={
                             <NumericFormat
                                 displayType="text"
@@ -165,7 +165,7 @@ const Overview = ({ data }: StatisticGroupsProps) => {
                 )}
                 {data.totalOrder && (
                     <StatisticCard
-                        title="Total order"
+                        title="WhatsApp Leads"
                         value={
                             <NumericFormat
                                 displayType="text"
@@ -184,7 +184,7 @@ const Overview = ({ data }: StatisticGroupsProps) => {
                 )}
                 {data.totalImpression && (
                     <StatisticCard
-                        title="Impression"
+                        title="Bio Page Views"
                         value={
                             <AbbreviateNumber
                                 value={data.totalImpression[selectedPeriod]?.value}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { Badge } from '@/components/landing/ui/badge'
@@ -133,9 +134,9 @@ export default function FAQPage() {
           <h2 className="text-3xl font-black mb-12 tracking-tight text-white">Still have questions?</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: 'lucide:message-circle', title: 'Live Chat', desc: 'Average response: 5 mins', action: 'Start Chat' },
-              { icon: 'lucide:mail', title: 'Email Support', desc: 'hello@linkgrow.io', action: 'Send Email' },
-              { icon: 'lucide:twitter', title: 'Twitter Support', desc: '@linkgrow_io', action: 'Tweet Us' }
+              { icon: 'lucide:message-circle', title: 'Live Chat', desc: 'Average response: 5 mins', action: 'Start Chat', href: '/contact' },
+              { icon: 'lucide:mail', title: 'Email Support', desc: 'hello@linkgrow.io', action: 'Send Email', href: 'mailto:hello@linkgrow.io' },
+              { icon: 'lucide:twitter', title: 'Twitter Support', desc: '@linkgrow_io', action: 'Tweet Us', href: '/contact' }
             ].map((item, i) => (
               <div key={i} className="bg-white/5 backdrop-blur-xl p-10 rounded-[3rem] border border-white/10 shadow-sm hover:bg-white/10 transition-all group">
                 <div className="h-14 w-14 rounded-2xl bg-brand text-white flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
@@ -143,9 +144,9 @@ export default function FAQPage() {
                 </div>
                 <h3 className="text-xl font-black mb-2 text-white">{item.title}</h3>
                 <p className="text-white/40 font-medium text-sm mb-8">{item.desc}</p>
-                <button className="text-brand font-black text-sm uppercase tracking-widest hover:underline">
+                <Link href={item.href} className="text-brand font-black text-sm uppercase tracking-widest hover:underline">
                   {item.action}
-                </button>
+                </Link>
               </div>
             ))}
           </div>

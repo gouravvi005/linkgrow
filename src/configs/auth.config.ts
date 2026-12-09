@@ -6,6 +6,17 @@ import Google from 'next-auth/providers/google'
 
 import type { SignInCredential } from '@/@types/auth'
 
+function getAuthorityForRole(role?: string): string[] {
+    const normalized = String(role || 'USER').toUpperCase()
+    if (normalized === 'SUPER_ADMIN' || normalized === 'SUPERADMIN') {
+        return ['super_admin', 'admin', 'user']
+    }
+    if (normalized === 'ADMIN') {
+        return ['admin', 'user']
+    }
+    return ['user']
+}
+
 export default {
     providers: [
         Github({
@@ -18,7 +29,6 @@ export default {
         }),
         Credentials({
             async authorize(credentials) {
-                /** validate credentials from backend here */
                 const user = await validateCredential(
                     credentials as SignInCredential,
                 )
@@ -28,30 +38,39 @@ export default {
 
                 return {
                     id: user.id,
-                    name: user.userName,
+                    name: user.name || user.userName,
                     email: user.email,
-                    image: user.avatar,
-                }
+                    image: user.avatar || user.image,
+                    role: user.role || 'USER',
+                    authority: getAuthorityForRole(user.role),
+                    accessToken: user.accessToken || null,
+                } as any
             },
         }),
     ],
     callbacks: {
         async jwt({ token, user }) {
             if (user) {
-                token.sub = user.id
+                const u = user as any
+                token.sub = u.id
+                token.role = u.role || 'USER'
+                token.authority = u.authority || getAuthorityForRole(u.role)
+                token.accessToken = u.accessToken || null
             }
             return token
         },
         async session(payload) {
-            /** apply extra user attributes here, for example, we add 'authority' & 'id' in this section */
+            const token = payload.token as any
             return {
                 ...payload.session,
+                accessToken: token?.accessToken || null,
                 user: {
                     ...payload.session.user,
-                    id: payload.token.sub,
-                    authority: ['admin', 'user'],
+                    id: token?.sub,
+                    role: token?.role || 'USER',
+                    authority: token?.authority || ['user'],
                 },
-            }
+            } as any
         },
     },
 } satisfies NextAuthConfig

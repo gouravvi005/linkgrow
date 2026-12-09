@@ -27,8 +27,8 @@ const SalesTarget = ({ data }: SalesTargetProps) => {
 
     return (
         <Card>
-            <div className="flex items-center justify-between mb-4">
-                <h4>Sales target</h4>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h4>Monthly Conversion Goal</h4>
                 <Select
                     instanceId="sales-tartget-period"
                     className="w-[120px]"
@@ -57,7 +57,7 @@ const SalesTarget = ({ data }: SalesTargetProps) => {
                             <AbbreviateNumber
                                 value={currentPeriod.target || 0}
                             />{' '}
-                            Units
+                            Leads
                         </span>
                     </h2>
                     <div className="mt-1">

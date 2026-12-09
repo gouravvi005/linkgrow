@@ -42,7 +42,7 @@ type ButtonColor = {
 }
 
 const radiusShape: Record<TypeAttributes.Shape, string> = {
-    round: 'rounded-xl',
+    round: 'rounded-2xl',
     circle: 'rounded-full',
     none: 'rounded-none',
 }

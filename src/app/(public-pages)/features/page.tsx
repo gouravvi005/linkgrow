@@ -2,10 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { motion } from 'framer-motion'
-import { Button } from '@/components/landing/ui/button'
 import { Badge } from '@/components/landing/ui/badge'
 import { CTA } from '@/components/landing/home/CTA'
 import { FAQ } from '@/components/landing/home/FAQ'
+import { FeatureSectionVisual } from '@/components/landing/features/FeatureSectionVisual'
 import { cn } from '@/lib/utils'
 
 import { featureCategories } from '@/mock/landing-mock'
@@ -101,13 +101,8 @@ export default function FeaturesPage() {
                       "absolute -inset-4 rounded-[4rem] blur-3xl opacity-20 transition-opacity group-hover:opacity-30",
                       category.color === 'brand' ? "bg-brand" : "bg-accent"
                     )} />
-                    <div className="relative rounded-[3.5rem] overflow-hidden border border-slate-100 shadow-2xl bg-white aspect-[4/3]">
-                      <img
-                        src={category.image}
-                        alt={category.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                    <div className="relative rounded-[3.5rem] overflow-hidden border border-slate-100 shadow-2xl bg-white aspect-[4/3] transition-transform duration-700 group-hover:scale-[1.02]">
+                      <FeatureSectionVisual categoryId={category.id} />
                     </div>
                   </motion.div>
                 </div>

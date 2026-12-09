@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Icon } from '@iconify/react'
@@ -32,11 +32,11 @@ const CreateProfileClient = () => {
     const router = useRouter()
     const [isSubmitting, setSubmitting] = useState(false)
     const [availability, setAvailability] = useState<AvailabilityStatus>('idle')
-    const [debounceTimer, setDebounceTimer] = useState<ReturnType<typeof setTimeout> | null>(null)
 
     const {
         register,
         handleSubmit,
+        setValue,
         watch,
         formState: { errors },
     } = useForm<CreateProfileFormSchema>({
@@ -46,26 +46,17 @@ const CreateProfileClient = () => {
 
     const usernameValue = watch('username')
 
-    const checkAvailability = useCallback((value: string) => {
-        if (!value || value.length < 3) {
+    useEffect(() => {
+        if (!usernameValue || usernameValue.length < 3) {
             setAvailability('idle')
             return
         }
         setAvailability('checking')
-        // Simulate API check — replace with real API call
         const timer = setTimeout(() => {
-            const isTaken = TAKEN_USERNAMES.includes(value.toLowerCase())
+            const isTaken = TAKEN_USERNAMES.includes(usernameValue.toLowerCase())
             setAvailability(isTaken ? 'taken' : 'available')
-        }, 800)
-        return timer
-    }, [])
-
-    useEffect(() => {
-        if (debounceTimer) clearTimeout(debounceTimer)
-        const timer = checkAvailability(usernameValue)
-        if (timer) setDebounceTimer(timer)
-        return () => { if (timer) clearTimeout(timer) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        }, 500)
+        return () => clearTimeout(timer)
     }, [usernameValue])
 
     const onSubmit = async (values: CreateProfileFormSchema) => {
@@ -264,15 +255,11 @@ const CreateProfileClient = () => {
                                     key={suggestion}
                                     type="button"
                                     className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-black text-slate-600 hover:border-brand/30 hover:text-brand transition-all"
-                                    onClick={() => {
-                                        // This updates the input via react-hook-form
-                                        const event = new Event('input', { bubbles: true })
-                                        const input = document.querySelector<HTMLInputElement>('input[name="username"]')
-                                        if (input) {
-                                            Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set?.call(input, suggestion)
-                                            input.dispatchEvent(event)
-                                        }
-                                    }}
+                                    onClick={() =>
+                                        setValue('username', suggestion, {
+                                            shouldValidate: true,
+                                        })
+                                    }
                                 >
                                     @{suggestion}
                                 </button>

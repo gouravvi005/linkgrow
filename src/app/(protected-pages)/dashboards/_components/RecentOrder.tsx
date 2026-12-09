@@ -45,8 +45,8 @@ const OrderColumn = ({ row }: { row: Order }) => {
     const router = useRouter()
 
     const handleView = useCallback(() => {
-        router.push(`/concepts/orders/order-details/${row.id}`)
-    }, [row, router])
+        router.push(`/creator/monetization/orders`)
+    }, [router])
 
     return (
         <span
@@ -65,7 +65,7 @@ const RecentOrder = ({ data = [] }: RecentOrderProps) => {
         () => [
             {
                 accessorKey: 'id',
-                header: 'Order',
+                header: 'Conversion',
                 cell: (props) => <OrderColumn row={props.row.original} />,
             },
             {
@@ -127,15 +127,16 @@ const RecentOrder = ({ data = [] }: RecentOrderProps) => {
 
     return (
         <Card>
-            <div className="flex items-center justify-between mb-6">
-                <h4>Recent Orders</h4>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <h4>Recent Link Conversions</h4>
                 <Button
                     size="sm"
-                    onClick={() => router.push('/concepts/orders/order-list')}
+                    onClick={() => router.push('/creator/monetization/orders')}
                 >
-                    View Orders
+                    View Conversions
                 </Button>
             </div>
+            <div className="overflow-x-auto">
             <Table>
                 <THead>
                     {table.getHeaderGroups().map((headerGroup) => (
@@ -175,6 +176,7 @@ const RecentOrder = ({ data = [] }: RecentOrderProps) => {
                     })}
                 </TBody>
             </Table>
+            </div>
         </Card>
     )
 }

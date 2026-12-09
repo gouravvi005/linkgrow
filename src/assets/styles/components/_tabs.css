@@ -1,14 +1,14 @@
 @layer components {
   .tab-list {
-    @apply flex items-center overflow-x-auto overflow-y-hidden;
+    @apply flex items-center gap-1.5 overflow-x-auto overflow-y-hidden;
   }
   
   .tab-list-underline {
-    @apply border-b border-gray-200 dark:border-gray-700;
+    @apply p-1.5 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20;
   }
   
   .tab-nav {
-    @apply font-bold flex items-center justify-center text-gray-600 dark:text-gray-100 transition duration-200 ease-in-out cursor-pointer;
+    @apply font-bold text-sm flex items-center justify-center text-gray-600 dark:text-gray-200 transition-all duration-200 ease-in-out cursor-pointer whitespace-nowrap;
   
     &.tab-nav-disabled {
       @apply opacity-60 cursor-not-allowed;
@@ -16,11 +16,11 @@
   }
   
   .tab-nav-underline {
-    @apply py-3 px-5 border-b-2 border-transparent;
+    @apply py-2 px-4 rounded-xl border-0;
   }
   
   .tab-nav-pill {
-    @apply py-3 px-6 mr-1 rtl:ml-1 rounded-full;
+    @apply py-2.5 px-5 mr-1 rtl:ml-1 rounded-2xl;
   }
   
   .tab-nav-icon {

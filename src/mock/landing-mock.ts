@@ -80,7 +80,7 @@ export const footerLinks = {
     { label: 'Features', href: '/features' },
     { label: 'Workflow', href: '/workflow' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'Templates', href: '/templates' },
+    { label: 'FAQ', href: '/faq' },
   ],
   resources: [
     { label: 'About Us', href: '/about' },

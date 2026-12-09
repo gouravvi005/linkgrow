@@ -27,7 +27,7 @@ export function Integrations() {
           <Badge variant="outline" className="mb-6 rounded-full border-brand/20 bg-brand/5 px-4 py-1.5 text-brand">
             Ecosystem
           </Badge>
-          <h2 className="text-5xl sm:text-7xl font-black tracking-tight text-foreground mb-8">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-foreground mb-8">
             Connect everything <br />
             <span className="text-gradient">you need.</span>
           </h2>

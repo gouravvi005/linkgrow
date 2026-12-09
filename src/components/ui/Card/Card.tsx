@@ -63,7 +63,7 @@ const Card = (props: CardProps) => {
     }
 
     const cardClass = classNames(
-        'card overflow-hidden',
+        'card',
         className,
         bordered ? `card-border` : `card-shadow`,
         clickable && 'cursor-pointer user-select-none',

@@ -6,6 +6,8 @@ import ProjectOverview from './_components/ProjectOverview'
 import RecentActivity from './_components/RecentActivity'
 import getProjectDashboard from '@/server/actions/getProjectDashboard'
 
+export const dynamic = 'force-dynamic'
+
 export default async function Page() {
     const data = await getProjectDashboard()
 

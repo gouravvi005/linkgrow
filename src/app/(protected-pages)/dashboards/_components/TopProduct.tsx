@@ -17,13 +17,13 @@ const TopProduct = ({ data = [] }: TopProductProps) => {
     const router = useRouter()
 
     const handleViewAll = () => {
-        router.push('/concepts/products/product-list')
+        router.push('/creator/monetization/products')
     }
 
     return (
         <Card>
-            <div className="flex items-center justify-between">
-                <h4>Top product</h4>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4>Top Digital Products</h4>
                 <Button size="sm" onClick={handleViewAll}>
                     View all
                 </Button>

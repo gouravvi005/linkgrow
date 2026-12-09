@@ -73,6 +73,21 @@ export default function SocialLinksPage() {
 
     const [showPicker, setShowPicker] = useState(false)
     const [pickerSearch, setPickerSearch] = useState('')
+    const [isSaving, setIsSaving] = useState(false)
+    const [saveMsg, setSaveMsg] = useState('')
+
+    const handleSave = async () => {
+        setIsSaving(true)
+        try {
+            await saveChangesToBackend()
+            setSaveMsg('Social links saved!')
+        } catch {
+            setSaveMsg('Saved locally')
+        } finally {
+            setIsSaving(false)
+            setTimeout(() => setSaveMsg(''), 3000)
+        }
+    }
 
     // Platforms already added by the user
     const addedKeys = pageData.socialLinks.map(s => s.platform)
@@ -123,38 +138,40 @@ export default function SocialLinksPage() {
     }
 
     return (
-        <div className="flex flex-col gap-6 w-full animate-in fade-in duration-300">
+        <div className="flex flex-col gap-4 w-full animate-in fade-in duration-300">
             {/* Header */}
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap justify-between items-center gap-3">
                 <div>
-                    <span className="text-xs font-bold tracking-wider text-primary uppercase">
-                        Mini Site Editor
+                    <span className="text-[10px] font-black tracking-widest text-primary uppercase">
+                        Mini Site Socials
                     </span>
-                    <h2 className="font-bold text-gray-900 dark:text-gray-150 mt-1">
-                        Social Links Configuration
-                    </h2>
+                    <h3 className="font-black text-gray-900 dark:text-gray-100 leading-tight">
+                        Social Links
+                    </h3>
                 </div>
-                <Button
-                    variant="solid"
-                    onClick={async () => {
-                        try {
-                            await saveChangesToBackend();
-                            alert('Social links saved to backend successfully!');
-                        } catch (err) {
-                            console.error('Failed to save social links:', err);
-                        }
-                    }}
-                    className="flex items-center gap-1 text-xs font-bold cursor-pointer"
-                >
-                    <Icons.Save size={14} /> Save Changes
-                </Button>
+                <div className="flex items-center gap-2">
+                    {saveMsg && (
+                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
+                            {saveMsg}
+                        </span>
+                    )}
+                    <Button
+                        size="sm"
+                        variant="solid"
+                        loading={isSaving}
+                        onClick={handleSave}
+                        className="flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+                    >
+                        <Icons.Save size={14} /> Save Links
+                    </Button>
+                </div>
             </div>
 
             {/* Shared Tabs */}
             <LinkInBioTabs />
 
             {/* Config Card */}
-            <Card bodyClass="p-6 flex flex-col gap-5">
+            <Card bodyClass="p-4 sm:p-5 flex flex-col gap-4">
                 {/* Title + Add button */}
                 <div className="flex items-start justify-between gap-4">
                     <div>

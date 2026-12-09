@@ -135,6 +135,7 @@ export function PricingCard({
       {/* Action Button */}
       <div className="mb-8">
         <Button
+          href="/sign-up"
           className={cn(
             "w-full h-14 rounded-full text-sm font-black transition-all duration-300 border-2",
             isPro

@@ -25,7 +25,7 @@ export function Features() {
             <Badge variant="outline" className="mb-6 rounded-full border-brand/20 bg-brand/5 px-4 py-1.5 text-brand">
               Intelligence Engine
             </Badge>
-            <h2 className="text-5xl sm:text-7xl font-black tracking-tight text-foreground leading-[0.9] mb-8">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-foreground leading-[0.9] mb-8">
               Everything you <br />
               need to <span className="text-gradient drop-shadow-sm">Grow.</span>
             </h2>
@@ -49,7 +49,7 @@ export function Features() {
               <motion.div
                 style={{ transformStyle: "preserve-3d" }}
                 whileHover={{ rotateX: 4, rotateY: -4, translateZ: 50 }}
-                className="w-full max-w-sm space-y-5 rounded-[2.5rem] bg-slate-50/80 p-10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] border border-slate-100 backdrop-blur-xl relative"
+                className="w-full max-w-sm space-y-5 rounded-[2rem] sm:rounded-[2.5rem] bg-slate-50/80 p-5 sm:p-10 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] border border-slate-100 backdrop-blur-xl relative"
               >
                 {[
                   { icon: 'simple-icons:instagram', label: 'My Portfolio', color: 'from-purple-500 to-pink-500', delay: 0 },
@@ -162,7 +162,7 @@ export function Features() {
             icon={<Icon icon="lucide:trending-up" className="h-12 w-12" />}
             className="md:col-span-2 bg-white shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] group"
           >
-            <div className="mt-14 grid grid-cols-2 gap-12 items-center">
+            <div className="mt-8 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-12 items-center">
               <div className="space-y-8">
                 {[
                   { label: 'Growth Velocity', val: '+342%', sub: 'Last 30 days', color: 'text-brand' },
