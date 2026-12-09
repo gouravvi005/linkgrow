@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { Button } from '@/components/landing/ui/button'
@@ -32,7 +33,7 @@ export function Hero() {
               Autonomous Growth Protocol
             </Badge>
 
-            <h1 className="text-6xl sm:text-8xl font-black tracking-tight text-foreground">
+            <h1 className="text-4xl sm:text-7xl lg:text-8xl font-black tracking-tight text-foreground">
               Scale Your <br />
               <span className="text-gradient drop-shadow-2xl">Empire.</span>
             </h1>
@@ -42,16 +43,16 @@ export function Hero() {
             </p>
 
             <div className="mt-12 flex flex-col sm:flex-row items-center gap-6">
-              <Button size="lg" className="w-full sm:w-auto h-16 rounded-[2rem] px-10 bg-slate-900 text-white hover:bg-brand hover:scale-105 transition-all text-sm font-black uppercase tracking-widest shadow-2xl shadow-slate-200">
+              <Button href="/sign-up" size="lg" className="w-full sm:w-auto h-16 rounded-[2rem] px-10 bg-slate-900 text-white hover:bg-brand hover:scale-105 transition-all text-sm font-black uppercase tracking-widest shadow-2xl shadow-slate-200">
                 Deploy Your Nexus
                 <Icon icon="lucide:zap" className="ml-2 h-5 w-5" />
               </Button>
-              <div className="flex items-center gap-4 group cursor-pointer">
+              <Link href="/workflow" className="flex items-center gap-4 group cursor-pointer">
                 <div className="h-14 w-14 rounded-full border-2 border-slate-100 flex items-center justify-center group-hover:border-brand group-hover:bg-brand/5 transition-all">
                   <Icon icon="lucide:play" className="h-5 w-5 text-slate-400 group-hover:text-brand" />
                 </div>
                 <span className="text-xs font-black uppercase tracking-widest text-slate-400 group-hover:text-foreground transition-colors">Watch Systems</span>
-              </div>
+              </Link>
             </div>
 
             {/* Trust Badges & Avatars */}
@@ -89,11 +90,11 @@ export function Hero() {
             className="relative"
           >
             {/* Main Mockup Container */}
-            <div className="animate-float relative aspect-[4/3] w-full rounded-[3rem] bg-slate-50 border-4 border-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden group">
+            <div className="animate-float relative min-h-[300px] sm:aspect-[4/3] w-full rounded-[2rem] sm:rounded-[3rem] bg-slate-50 border-4 border-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-white via-slate-50 to-slate-100" />
 
               {/* Internal Mockup Dashboard */}
-              <div className="absolute inset-0 p-8 flex flex-col gap-6">
+              <div className="absolute inset-0 p-4 sm:p-8 flex flex-col gap-3 sm:gap-6">
                 {/* Header bar */}
                 <div className="flex justify-between items-center bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-white">
                   <div className="flex gap-2">
@@ -105,10 +106,10 @@ export function Hero() {
                   <div className="h-8 w-8 rounded-full bg-brand" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-3">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6">
+                  <div className="bg-white p-3 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm space-y-2 sm:space-y-3">
                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Monthly Traffic</p>
-                    <p className="text-4xl font-black text-foreground tracking-tighter">84.2K</p>
+                    <p className="text-2xl sm:text-4xl font-black text-foreground tracking-tighter">84.2K</p>
                     <div className="h-1.5 w-full bg-slate-50 rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
@@ -118,9 +119,9 @@ export function Hero() {
                       />
                     </div>
                   </div>
-                  <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-3">
+                  <div className="bg-white p-3 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm space-y-2 sm:space-y-3">
                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active Leads</p>
-                    <p className="text-4xl font-black text-brand tracking-tighter">1,204</p>
+                    <p className="text-2xl sm:text-4xl font-black text-brand tracking-tighter">1,204</p>
                     <div className="flex gap-1">
                       {[1, 1, 1, 1, 1].map((_, i) => <div key={i} className="h-1 w-full rounded-full bg-brand/20" />)}
                     </div>

@@ -1,19 +1,19 @@
 @layer components {
 
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-2xl ;
+    @apply bg-white dark:bg-gray-900 rounded-3xl transition-shadow duration-300;
   }
   
   .card-border {
-    @apply border border-gray-200 dark:border-gray-800;
+    @apply border border-emerald-900/10 dark:border-emerald-500/15 shadow-[0_8px_30px_-12px_rgba(6,78,59,0.08)];
   }
   
   .card-shadow {
-    @apply shadow-[0_0.125rem_0.25rem_rgba(0,0,0,0.15)] dark:shadow-[0_0.125rem_0.25rem_rgba(0,0,0,0.15),inset_0_0_0_0.0625rem_rgba(254,254,254,.1)] border-b border-gray-200 dark:border-gray-600 dark:border-none;
+    @apply shadow-[0_10px_32px_-12px_rgba(6,78,59,0.12)] dark:shadow-[0_10px_32px_-12px_rgba(0,0,0,0.45),inset_0_0_0_0.0625rem_rgba(34,197,94,0.12)] border border-emerald-900/8 dark:border-emerald-500/15;
   }
   
   .card-header-border {
-    @apply border-b border-gray-200 dark:border-gray-700 rounded-t-2xl;
+    @apply border-b border-emerald-900/10 dark:border-emerald-500/15 bg-emerald-50/35 dark:bg-emerald-950/20 rounded-t-3xl;
   }
   
   .card-header-extra {
@@ -21,11 +21,11 @@
   }
   
   .card-footer {
-    @apply rounded-bl-lg rounded-br-lg;
+    @apply rounded-bl-3xl rounded-br-3xl;
   }
   
   .card-footer-border {
-    @apply border-t border-gray-200 dark:border-gray-600;
+    @apply border-t border-emerald-900/10 dark:border-emerald-500/15;
   }
   
   .card-header,

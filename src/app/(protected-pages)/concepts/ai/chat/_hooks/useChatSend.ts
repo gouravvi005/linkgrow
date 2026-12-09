@@ -33,24 +33,29 @@ const useChatSend = () => {
         prompt: string,
         attachments?: File[],
     ) => {
-        const resp = await apiPostChat<PostAiChatResponse>({
-            prompt,
-            attachments,
-        })
-        pushConversation(id, {
-            id: uniqueId('ai-conversation-'),
-            sender: {
-                id: 'ai',
-                name: 'Chat AI',
-                avatarImageUrl: '/img/thumbs/ai.jpg',
-            },
-            content: resp.choices[0].message.content || '',
-            timestamp: dayjs().toDate(),
-            type: 'regular',
-            isMyMessage: false,
-            fresh: true,
-        })
-        setIsTyping(false)
+        try {
+            const resp = await apiPostChat<PostAiChatResponse>({
+                prompt,
+                attachments,
+            })
+            pushConversation(id, {
+                id: uniqueId('ai-conversation-'),
+                sender: {
+                    id: 'ai',
+                    name: 'Chat AI',
+                    avatarImageUrl: '/img/thumbs/ai.jpg',
+                },
+                content:
+                    resp?.choices?.[0]?.message?.content ||
+                    'Sorry, no response was returned.',
+                timestamp: dayjs().toDate(),
+                type: 'regular',
+                isMyMessage: false,
+                fresh: true,
+            })
+        } finally {
+            setIsTyping(false)
+        }
     }
 
     const createConversation = async (

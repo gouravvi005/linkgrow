@@ -105,7 +105,7 @@ export default function WorkflowPage() {
                   </div>
                 ))}
               </div>
-              <Button className="h-16 px-10 rounded-2xl bg-brand text-white hover:bg-brand/90 text-lg font-black shadow-xl">
+              <Button href="/sign-up" className="h-16 px-10 rounded-2xl bg-brand text-white hover:bg-brand/90 text-lg font-black shadow-xl">
                 Try Builder Now
               </Button>
             </div>

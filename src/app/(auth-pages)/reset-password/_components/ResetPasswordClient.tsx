@@ -128,7 +128,7 @@ const ResetPasswordClient = () => {
                 ) : (
                     <div className="space-y-6">
                         <div className="flex justify-center py-6">
-                            <div className="h-24 w-24 rounded-full bg-emerald-55 bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+                            <div className="h-24 w-24 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center">
                                 <Icon icon="lucide:check-circle" className="h-12 w-12 text-emerald-500" />
                             </div>
                         </div>

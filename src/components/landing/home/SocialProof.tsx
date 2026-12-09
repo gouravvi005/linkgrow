@@ -43,8 +43,8 @@ export function SocialProof() {
           </motion.div>
 
           {/* Side Gradients for fading effect */}
-          <div className="absolute left-0 top-0 bottom-0 w-64 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-64 bg-gradient-to-l from-white to-transparent z-10" />
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 md:w-64 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 md:w-64 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
         </div>
 
         {/* Impact Headline */}
@@ -58,7 +58,7 @@ export function SocialProof() {
             <Badge variant="outline" className="mb-6 rounded-full border-brand/20 bg-brand/5 px-4 py-1.5 text-brand">
               Global Network
             </Badge>
-            <h2 className="text-5xl sm:text-7xl font-black tracking-tighter text-foreground mb-10 leading-[0.9]">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-foreground mb-10 leading-[0.9]">
               Built for <br />
               <span className="text-gradient drop-shadow-sm">Modern Scale.</span>
             </h2>
@@ -81,7 +81,7 @@ export function SocialProof() {
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
 
-              <div className="relative bg-white/80 backdrop-blur-xl p-12 rounded-[3rem] border border-slate-100 h-full flex flex-col justify-between overflow-hidden hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.1)] transition-all duration-500">
+              <div className="relative bg-white/80 backdrop-blur-xl p-7 sm:p-12 rounded-[2rem] sm:rounded-[3rem] border border-slate-100 h-full flex flex-col justify-between overflow-hidden hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.1)] transition-all duration-500">
 
                 <div>
                   <div className="h-16 w-16 rounded-2xl bg-brand/5 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">

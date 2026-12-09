@@ -14,7 +14,7 @@ export function Workflow() {
           <Badge variant="outline" className="mb-6 rounded-full border-brand/20 bg-brand/5 px-4 py-1.5 text-brand">
             The Blueprint
           </Badge>
-          <h2 className="text-5xl sm:text-7xl font-black tracking-tight text-foreground mb-8">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-foreground mb-8">
             From zero to viral <br />
             in <span className="text-gradient">4 steps.</span>
           </h2>

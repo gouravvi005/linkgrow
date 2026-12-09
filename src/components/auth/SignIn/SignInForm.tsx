@@ -52,7 +52,7 @@ const SignInForm = (props: SignInFormProps) => {
         control,
     } = useForm<SignInFormSchema>({
         defaultValues: {
-            email: 'admin-01@ecme.com',
+            email: 'admin@linkgrow.io',
             password: '123Qwe',
         },
         resolver: zodResolver(validationSchema),

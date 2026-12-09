@@ -1,6 +1,5 @@
 import classNames from 'classnames'
 import { APP_NAME } from '@/constants/app.constant'
-import Image from 'next/image'
 import type { CommonProps } from '@/@types/common'
 
 interface LogoProps extends CommonProps {
@@ -11,77 +10,46 @@ interface LogoProps extends CommonProps {
     logoHeight?: number
 }
 
-const LOGO_SRC_PATH = '/img/logo/'
-
 const Logo = (props: LogoProps) => {
     const {
         type = 'full',
         mode = 'light',
         className,
-        imgClass,
         style,
-        logoWidth,
-        logoHeight,
     } = props
 
-    const width = logoWidth || (type === 'full' ? 120 : 40)
-    const height = logoHeight || (type === 'full' ? 40 : 40)
-
     return (
-        <div className={classNames('logo', className)} style={style}>
-            {mode === 'light' && (
-                <>
-                    <Image
-                        className={classNames(
-                            '',
-                            type === 'full' ? '' : 'hidden',
-                            imgClass,
-                        )}
-                        src={`${LOGO_SRC_PATH}logo-light-full.png`}
-                        alt={`${APP_NAME} logo`}
-                        width={width}
-                        height={height}
-                        priority
-                    />
-                    <Image
-                        className={classNames(
-                            '',
-                            type === 'streamline' ? '' : 'hidden',
-                            imgClass,
-                        )}
-                        src={`${LOGO_SRC_PATH}logo-light-streamline.png`}
-                        alt={`${APP_NAME} logo`}
-                        width={width}
-                        height={height}
-                        priority
-                    />
-                </>
+        <div
+            className={classNames(
+                'logo inline-flex items-center gap-2.5 select-none',
+                className,
             )}
-            {mode === 'dark' && (
-                <>
-                    <Image
-                        className={classNames(
-                            type === 'full' ? '' : 'hidden',
-                            imgClass,
-                        )}
-                        src={`${LOGO_SRC_PATH}logo-dark-full.png`}
-                        alt={`${APP_NAME} logo`}
-                        width={width}
-                        height={height}
-                        priority
+            style={style}
+            aria-label={APP_NAME}
+        >
+            <div className="h-9 w-9 rounded-xl bg-[#22c55e] flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="h-5 w-5 text-white"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 3L14.3 9.7L21 12L14.3 14.3L12 21L9.7 14.3L3 12L9.7 9.7L12 3Z"
+                        fill="currentColor"
                     />
-                    <Image
-                        className={classNames(
-                            type === 'streamline' ? '' : 'hidden',
-                            imgClass,
-                        )}
-                        src={`${LOGO_SRC_PATH}logo-dark-streamline.png`}
-                        alt={`${APP_NAME} logo`}
-                        width={width}
-                        height={height}
-                        priority
-                    />
-                </>
+                    <circle cx="18.5" cy="5.5" r="1.8" fill="#a3e635" />
+                </svg>
+            </div>
+            {type === 'full' && (
+                <span
+                    className={classNames(
+                        'text-xl font-black tracking-tighter uppercase leading-none',
+                        mode === 'dark' ? 'text-white' : 'text-slate-900 dark:text-white',
+                    )}
+                >
+                    LINKGROW<span className="text-[#22c55e]">.</span>
+                </span>
             )}
         </div>
     )

@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react'
 import { MiniSiteProvider, useMiniSite } from './MiniSiteContext'
 import Container from '@/components/shared/Container'
 import Card from '@/components/ui/Card'
+import { Button, Dialog, Input, Switcher } from '@/components/ui'
 import { themes } from '@/mock-data/themes'
 import * as Icons from 'lucide-react'
 import { 
@@ -127,6 +128,9 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
         buttonShadow,
         buttonColor,
         buttonTextColor,
+        buttonBorderColor,
+        cardBgColor,
+        accentColor,
         pageFont,
         pageTextColor,
         titleFontColor,
@@ -136,6 +140,35 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
         heroBannerImage,
         heroBannerColor1,
         heroBannerColor2,
+        bgMode,
+        bgSolidColor,
+        bgGradientType,
+        bgGradientAngle,
+        bgGradientRadialShape,
+        bgGradientPosition,
+        bgGradientColor1,
+        bgGradientStop1,
+        bgGradientUseMid,
+        bgGradientColorMid,
+        bgGradientStopMid,
+        bgGradientColor2,
+        bgGradientStop2,
+        bgImageUrl,
+        bgImageSize,
+        bgImageCustomWidth,
+        bgImageCustomHeight,
+        bgImagePosition,
+        bgImageCustomX,
+        bgImageCustomY,
+        bgImageRepeat,
+        bgOverlayColor,
+        bgOverlayOpacity,
+        bgOverlayMode,
+        bgOverlayGradientType,
+        bgOverlayGradientAngle,
+        bgOverlayGradientPosition,
+        bgOverlayGradientColor1,
+        bgOverlayGradientColor2,
     } = useMiniSite()
 
     const [emailVal, setEmailVal] = useState('')
@@ -144,13 +177,101 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
     const [usernameInput, setUsernameInput] = useState('')
     const [copied, setCopied] = useState(false)
 
+    // Direct-edit states for Live Preview
+    const [editingSectionId, setEditingSectionId] = useState<string | null>(null)
+    const [editingSectionTitle, setEditingSectionTitle] = useState('')
+    const [previewEditCard, setPreviewEditCard] = useState<{
+        sectionId: string
+        id: string
+        type: string
+        title: string
+        url: string
+        price: string
+        isActive: boolean
+    } | null>(null)
+
+    const savePreviewSectionTitle = (sectionId: string) => {
+        const trimmed = editingSectionTitle.trim()
+        if (trimmed) {
+            setPageData(prev => ({
+                ...prev,
+                sections: prev.sections.map(s => (s.id === sectionId ? { ...s, title: trimmed } : s)),
+            }))
+        }
+        setEditingSectionId(null)
+    }
+
+    const openPreviewCardEditor = (sectionId: string, link: any) => {
+        setPreviewEditCard({
+            sectionId,
+            id: link.id,
+            type: link.type || 'standard',
+            title: link.title || '',
+            url: link.url || '',
+            price: link.price !== undefined && link.price !== null ? String(link.price) : '',
+            isActive: link.isActive !== false,
+        })
+    }
+
+    const savePreviewCardEdit = () => {
+        if (!previewEditCard) return
+        setPageData(prev => ({
+            ...prev,
+            sections: prev.sections.map(s => {
+                if (s.id !== previewEditCard.sectionId) return s
+                return {
+                    ...s,
+                    items: s.items.map(i =>
+                        i.id === previewEditCard.id
+                            ? {
+                                  ...i,
+                                  title: previewEditCard.title,
+                                  url: previewEditCard.url,
+                                  isActive: previewEditCard.isActive,
+                                  price:
+                                      previewEditCard.type === 'product'
+                                          ? parseFloat(previewEditCard.price) || 0
+                                          : i.price,
+                              }
+                            : i,
+                    ),
+                }
+            }),
+        }))
+        setPreviewEditCard(null)
+    }
+
     const currentTheme = themes.find(t => t.id === pageData.themeId) || themes[0]
 
     const getMockBackground = () => {
+        if (bgMode !== 'preset') return ''
         if (pageData.themeId === 'custom') return 'bg-zinc-100 dark:bg-zinc-900'
         const customObj = customizableThemesList.find(t => t.id === pageData.themeId)
         if (customObj) return customObj.class
         return currentTheme.background
+    }
+
+    const getMockBackgroundStyle = (): React.CSSProperties => {
+        const base: React.CSSProperties = { fontFamily: pageFont }
+        if (bgMode === 'solid') {
+            base.backgroundColor = bgSolidColor
+        } else if (bgMode === 'gradient') {
+            const stops = bgGradientUseMid
+                ? `${bgGradientColor1} ${bgGradientStop1}%, ${bgGradientColorMid} ${bgGradientStopMid}%, ${bgGradientColor2} ${bgGradientStop2}%`
+                : `${bgGradientColor1} ${bgGradientStop1}%, ${bgGradientColor2} ${bgGradientStop2}%`
+            base.backgroundImage =
+                bgGradientType === 'radial'
+                    ? `radial-gradient(${bgGradientRadialShape} at ${bgGradientPosition}, ${stops})`
+                    : bgGradientType === 'conic'
+                        ? `conic-gradient(from ${bgGradientAngle}deg at ${bgGradientPosition}, ${stops})`
+                        : `linear-gradient(${bgGradientAngle}deg, ${stops})`
+        } else if (bgMode === 'image' && bgImageUrl) {
+            base.backgroundImage = `url(${bgImageUrl})`
+            base.backgroundSize = bgImageSize === 'custom' ? `${bgImageCustomWidth} ${bgImageCustomHeight}` : bgImageSize
+            base.backgroundPosition = bgImagePosition === 'custom' ? `${bgImageCustomX}% ${bgImageCustomY}%` : bgImagePosition
+            base.backgroundRepeat = bgImageRepeat
+        }
+        return base
     }
 
     const getMockButtonClass = () => {
@@ -282,9 +403,14 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                         </div>
 
                         <div className="flex items-center justify-between w-full px-1 mb-1">
-                            <span className="text-xs font-black text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
-                                Live Mockup Preview
-                            </span>
+                            <div className="flex items-center gap-2">
+                                <span className="text-xs font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">
+                                    Live Preview
+                                </span>
+                                <span className="hidden sm:inline-flex text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-500/20 px-2 py-0.5 rounded-full">
+                                    Click section or card to edit
+                                </span>
+                            </div>
                             <div className="flex bg-gray-100 dark:bg-zinc-800 p-0.5 rounded-lg border border-gray-200/50 dark:border-zinc-700/50 shadow-inner">
                                 <button 
                                     type="button"
@@ -313,50 +439,43 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                             </div>
                         </div>
                         
-                        {/* Mobile/Tablet/Desktop device frame */}
-                        <div 
-                            style={{ transition: 'width 0.3s ease, height 0.3s ease' }}
-                            className={`min-h-[610px] max-h-[710px] bg-neutral-950 rounded-[40px] shadow-2xl ring-8 ring-neutral-900 border-4 border-neutral-800 flex flex-col relative overflow-hidden max-w-full ${
-                                previewMode === 'mobile' 
-                                    ? 'w-[320px] p-3' 
-                                    : previewMode === 'tablet' 
-                                        ? 'w-[480px] p-4 rounded-[44px]' 
-                                        : 'w-[600px] p-4 rounded-[20px]'
+                        {/* Simple Plain Preview Frame */}
+                        <div
+                            style={{ transition: 'width 0.25s ease' }}
+                            className={`min-h-[580px] max-h-[700px] bg-white dark:bg-zinc-950 rounded-2xl border border-emerald-900/15 dark:border-emerald-500/20 shadow-sm flex flex-col relative overflow-hidden max-w-full ${
+                                previewMode === 'mobile'
+                                    ? 'w-[340px]'
+                                    : previewMode === 'tablet'
+                                        ? 'w-[480px]'
+                                        : 'w-[600px]'
                             }`}
                         >
-                            {/* Device indicator bars */}
-                            {previewMode === 'mobile' && (
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 h-5 w-28 bg-neutral-950 rounded-b-2xl z-40 flex items-center justify-center">
-                                    <div className="w-10 h-1 bg-neutral-800 rounded-full mb-1" />
-                                </div>
-                            )}
-                            {previewMode === 'tablet' && (
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 h-4 w-12 bg-neutral-950 rounded-b-lg z-40 flex items-center justify-center">
-                                    <div className="w-2 h-2 bg-neutral-800 rounded-full mb-0.5" />
-                                </div>
-                            )}
-                            {previewMode === 'desktop' && (
-                                <div className="absolute top-0 left-0 right-0 h-8 bg-neutral-900 border-b border-neutral-850 z-40 flex items-center justify-between px-4">
-                                    <div className="flex gap-1.5">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500 block" />
-                                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500 block" />
-                                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block" />
-                                    </div>
-                                    <div className="text-[10px] font-bold text-neutral-500 select-none">
-                                        {pageData.url || 'mysite'}.linkgrow.com
-                                    </div>
-                                    <div className="w-10" />
-                                </div>
-                            )}
-
                             {/* Render area */}
-                            <div 
-                                style={{ fontFamily: pageFont }}
-                                className={`w-full h-full overflow-y-auto px-4 py-8 flex flex-col items-center justify-start ${getMockBackground()} relative scrollbar-none z-30 transition-all duration-500 ${
-                                    previewMode === 'mobile' ? 'rounded-[30px]' : previewMode === 'tablet' ? 'rounded-[32px]' : 'rounded-lg pt-10'
-                                }`}
+                            <div
+                                style={getMockBackgroundStyle()}
+                                className={`w-full h-full overflow-y-auto px-4 py-6 flex flex-col items-center justify-start ${getMockBackground()} relative scrollbar-none z-30 transition-all duration-300 rounded-2xl`}
                             >
-                                <div className={`w-full flex flex-col items-center ${previewMode === 'desktop' ? 'max-w-[500px] w-full mx-auto' : 'w-full'}`}>
+                                {bgMode === 'image' && bgImageUrl && bgOverlayMode !== 'none' && bgOverlayOpacity > 0 && (
+                                    <div
+                                        className="pointer-events-none absolute inset-0 rounded-2xl"
+                                        style={{
+                                            opacity: bgOverlayOpacity / 100,
+                                            ...(bgOverlayMode === 'gradient'
+                                                ? {
+                                                      backgroundImage:
+                                                          bgOverlayGradientType === 'radial'
+                                                              ? `radial-gradient(circle at ${bgOverlayGradientPosition}, ${bgOverlayGradientColor1}, ${bgOverlayGradientColor2})`
+                                                              : bgOverlayGradientType === 'conic'
+                                                                ? `conic-gradient(from ${bgOverlayGradientAngle}deg at ${bgOverlayGradientPosition}, ${bgOverlayGradientColor1}, ${bgOverlayGradientColor2})`
+                                                                : `linear-gradient(${bgOverlayGradientAngle}deg, ${bgOverlayGradientColor1}, ${bgOverlayGradientColor2})`,
+                                                  }
+                                                : {
+                                                      backgroundColor: bgOverlayColor,
+                                                  }),
+                                        }}
+                                    />
+                                )}
+                                <div className={`relative z-10 w-full flex flex-col items-center ${previewMode === 'desktop' ? 'max-w-[500px] w-full mx-auto' : 'w-full'}`}>
                                     {/* Classic Center circular avatar or Hero cover banner layout */}
                                     {headerLayout === 'hero' ? (
                                         /* Outer wrapper: NO overflow-hidden so avatar can hang below */
@@ -461,11 +580,32 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                                             const activeItems = section.items.filter(item => item.isActive)
                                             if (activeItems.length === 0) return null
 
+                                            const renderWrappedLink = (link: any, isHorizontal: boolean, layout: string) => (
+                                                <div
+                                                    key={link.id}
+                                                    className={`relative group/preview-item ${isHorizontal ? 'flex-shrink-0' : layout === 'pills' ? 'inline-block' : 'w-full'}`}
+                                                    onClickCapture={e => {
+                                                        const target = e.target as HTMLElement
+                                                        if (target.closest('input') || target.closest('[data-preview-ignore]')) {
+                                                            return
+                                                        }
+                                                        e.preventDefault()
+                                                        e.stopPropagation()
+                                                        openPreviewCardEditor(section.id, link)
+                                                    }}
+                                                >
+                                                    {renderSingleLink(link, isHorizontal, layout)}
+                                                    <span className="pointer-events-none opacity-0 group-hover/preview-item:opacity-100 transition-opacity absolute -top-1.5 -right-1.5 z-20 h-5 w-5 rounded-full bg-emerald-600 text-white shadow flex items-center justify-center">
+                                                        <Icons.Pencil size={10} />
+                                                    </span>
+                                                </div>
+                                            )
+
                                             const renderItems = () => {
                                                 if (section.layout === 'horizontal') {
                                                     return (
                                                         <HorizontalSlider>
-                                                            {activeItems.map(link => renderSingleLink(link, true, section.layout || 'list'))}
+                                                            {activeItems.map(link => renderWrappedLink(link, true, section.layout || 'list'))}
                                                         </HorizontalSlider>
                                                     )
                                                 }
@@ -473,7 +613,7 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                                                 if (section.layout === 'pills') {
                                                     return (
                                                         <div className="flex flex-wrap gap-1.5 justify-center w-full">
-                                                            {activeItems.map(link => renderSingleLink(link, false, 'pills'))}
+                                                            {activeItems.map(link => renderWrappedLink(link, false, 'pills'))}
                                                         </div>
                                                     )
                                                 }
@@ -483,10 +623,10 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                                                     const otherItems = activeItems.slice(1)
                                                     return (
                                                         <div className="flex flex-col gap-2 w-full">
-                                                            {firstItem && renderSingleLink(firstItem, false, 'featured-hero')}
+                                                            {firstItem && renderWrappedLink(firstItem, false, 'featured-hero')}
                                                             {otherItems.length > 0 && (
                                                                 <div className="grid grid-cols-2 gap-2">
-                                                                    {otherItems.map(link => renderSingleLink(link, false, 'grid'))}
+                                                                    {otherItems.map(link => renderWrappedLink(link, false, 'grid'))}
                                                                 </div>
                                                             )}
                                                         </div>
@@ -501,16 +641,39 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
 
                                                 return (
                                                     <div className={listClass}>
-                                                        {activeItems.map(link => renderSingleLink(link, false, section.layout || 'list'))}
+                                                        {activeItems.map(link => renderWrappedLink(link, false, section.layout || 'list'))}
                                                     </div>
                                                 )
                                             }
 
                                             return (
                                                 <div id={`preview-sec-${section.id}`} key={section.id} className="w-full flex flex-col gap-2 scroll-mt-2">
-                                                    <span className="text-[9px] font-black tracking-wider opacity-60 uppercase text-center text-white">
-                                                        {section.title}
-                                                    </span>
+                                                    {editingSectionId === section.id ? (
+                                                        <input
+                                                            autoFocus
+                                                            value={editingSectionTitle}
+                                                            onChange={e => setEditingSectionTitle(e.target.value)}
+                                                            onBlur={() => savePreviewSectionTitle(section.id)}
+                                                            onKeyDown={e => {
+                                                                if (e.key === 'Enter') savePreviewSectionTitle(section.id)
+                                                                if (e.key === 'Escape') setEditingSectionId(null)
+                                                            }}
+                                                            className="mx-auto text-[10px] font-black tracking-wider uppercase text-center bg-black/40 text-white border border-emerald-400 rounded-lg px-2 py-0.5 outline-none w-44"
+                                                        />
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setEditingSectionId(section.id)
+                                                                setEditingSectionTitle(section.title)
+                                                            }}
+                                                            className="group/sec mx-auto inline-flex items-center gap-1 text-[9px] font-black tracking-wider opacity-75 hover:opacity-100 uppercase text-center text-white px-2 py-0.5 rounded-md hover:bg-white/10 transition-all"
+                                                            title="Click to rename section"
+                                                        >
+                                                            <span>{section.title}</span>
+                                                            <Icons.Pencil size={9} className="opacity-0 group-hover/sec:opacity-100 transition-opacity" />
+                                                        </button>
+                                                    )}
                                                     {renderItems()}
                                                 </div>
                                             )
@@ -523,6 +686,96 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
                 </div>
 
             </div>
+
+            {/* Direct Card Quick-Edit Modal from Live Preview */}
+            <Dialog
+                isOpen={previewEditCard !== null}
+                onClose={() => setPreviewEditCard(null)}
+                onRequestClose={() => setPreviewEditCard(null)}
+                className="w-full! max-w-md!"
+            >
+                {previewEditCard && (
+                    <div className="flex flex-col gap-4">
+                        <div className="flex items-center justify-between border-b border-emerald-900/10 dark:border-zinc-800 pb-3">
+                            <h4 className="font-black text-base text-gray-900 dark:text-gray-100">
+                                Quick Edit Card
+                            </h4>
+                            <div className="flex items-center gap-2">
+                                <span className="text-xs font-semibold text-gray-500">Visible</span>
+                                <Switcher
+                                    checked={previewEditCard.isActive}
+                                    onChange={() =>
+                                        setPreviewEditCard(prev =>
+                                            prev ? { ...prev, isActive: !prev.isActive } : prev,
+                                        )
+                                    }
+                                />
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Title</label>
+                            <Input
+                                value={previewEditCard.title}
+                                onChange={e =>
+                                    setPreviewEditCard(prev => (prev ? { ...prev, title: e.target.value } : prev))
+                                }
+                                placeholder="Card title..."
+                            />
+                        </div>
+
+                        {previewEditCard.type !== 'email_collect' && (
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Target URL</label>
+                                <Input
+                                    value={previewEditCard.url}
+                                    onChange={e =>
+                                        setPreviewEditCard(prev => (prev ? { ...prev, url: e.target.value } : prev))
+                                    }
+                                    placeholder="https://..."
+                                />
+                            </div>
+                        )}
+
+                        {previewEditCard.type === 'product' && (
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Price (USD)</label>
+                                <Input
+                                    type="number"
+                                    value={previewEditCard.price}
+                                    onChange={e =>
+                                        setPreviewEditCard(prev => (prev ? { ...prev, price: e.target.value } : prev))
+                                    }
+                                    placeholder="29.99"
+                                />
+                            </div>
+                        )}
+
+                        <div className="flex items-center justify-between pt-3 border-t border-emerald-900/10 dark:border-zinc-800">
+                            {previewEditCard.url ? (
+                                <a
+                                    href={previewEditCard.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="text-xs font-bold text-emerald-600 hover:underline inline-flex items-center gap-1"
+                                >
+                                    <Icons.ExternalLink size={12} /> Open Link
+                                </a>
+                            ) : (
+                                <span />
+                            )}
+                            <div className="flex items-center gap-2">
+                                <Button variant="plain" size="sm" onClick={() => setPreviewEditCard(null)}>
+                                    Cancel
+                                </Button>
+                                <Button variant="solid" size="sm" onClick={savePreviewCardEdit}>
+                                    Save Card
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </Dialog>
         </Container>
     )
 
@@ -901,13 +1154,19 @@ function MiniSiteLayoutInner({ children }: { children: React.ReactNode }) {
 
         // Standard link layout
         const buttonStyles = {
-            backgroundColor: buttonStyle === 'solid' ? buttonColor : 'transparent',
+            backgroundColor:
+                buttonStyle === 'solid'
+                    ? buttonColor
+                    : buttonStyle === 'glass'
+                        ? 'rgba(255, 255, 255, 0.14)'
+                        : 'transparent',
             color: buttonTextColor,
-            borderColor: buttonStyle === 'outline' ? buttonColor : 'transparent',
+            borderColor: buttonStyle === 'outline' ? buttonBorderColor : 'transparent',
             borderRadius: `${buttonRoundness}px`,
             paddingTop: `${buttonPadding}px`,
             paddingBottom: `${buttonPadding}px`,
-            marginTop: `${buttonSpacing}px`
+            marginTop: `${buttonSpacing}px`,
+            backdropFilter: buttonStyle === 'glass' ? 'blur(12px)' : undefined,
         }
 
         if (isHorizontal) {

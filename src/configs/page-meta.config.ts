@@ -1,11 +1,12 @@
 import { Metadata } from 'next'
 
 const pageMeta: Metadata = {
-    title: 'Ecme - The Ultimate Next & TypeScript Web Template',
+    title: 'LinkGrow — Creator & Business Growth Platform',
     description:
-        'Admin Template and Starter Kit with React, Tailwind Components and Next.js',
+        'Smart link-in-bio, WhatsApp automation, digital storefront, and real-time analytics for creators and businesses.',
     icons: {
-        icon: '/favicon.ico',
+        icon: '/icon.svg',
+        shortcut: '/icon.svg',
     },
 }
 

@@ -1,13 +1,13 @@
-export const COLOR_1 = '#22c55e'
-export const COLOR_2 = '#7cbc7d'
-export const COLOR_3 = '#ff6a55'
-export const COLOR_4 = '#8C62FF'
-export const COLOR_5 = '#fbc13e'
-export const COLOR_6 = '#00C7BE'
-export const COLOR_7 = '#FE964A'
-export const COLOR_8 = '#febb7b'
-export const COLOR_9 = '#7cd2fa'
-export const COLOR_10 = '#bee9d3'
+export const COLOR_1 = '#16a34a'
+export const COLOR_2 = '#84cc16'
+export const COLOR_3 = '#0d9488'
+export const COLOR_4 = '#064e3b'
+export const COLOR_5 = '#22c55e'
+export const COLOR_6 = '#10b981'
+export const COLOR_7 = '#f59e0b'
+export const COLOR_8 = '#38bdf8'
+export const COLOR_9 = '#65a30d'
+export const COLOR_10 = '#bbf7d0'
 
 export const COLORS = [
     COLOR_1,

@@ -336,7 +336,7 @@ export default function PricingPage() {
                 We offer custom SLA, bulk accounts, and dedicated integration support.
               </p>
             </div>
-            <Button className="bg-white text-brand hover:bg-slate-50 h-20 px-12 rounded-[2rem] text-xl font-black shadow-2xl transition-transform hover:scale-105">
+            <Button href="/contact" className="bg-white text-brand hover:bg-slate-50 h-20 px-12 rounded-[2rem] text-xl font-black shadow-2xl transition-transform hover:scale-105">
               Contact Sales
               <Icon icon="lucide:mail" className="ml-2 h-6 w-6" />
             </Button>

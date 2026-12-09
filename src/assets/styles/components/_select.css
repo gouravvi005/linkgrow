@@ -4,15 +4,18 @@
       items-center 
       justify-between 
       border 
-      border-gray-100 
-      dark:border-gray-700
-      rounded-xl
+      border-emerald-900/15 
+      dark:border-emerald-500/25
+      bg-emerald-50/40
+      dark:bg-emerald-950/20
+      hover:border-emerald-500/50
+      rounded-2xl
       transition 
       duration-150;
   }
 
   .select-control-focused {
-    @apply bg-transparent;
+    @apply bg-white dark:bg-gray-900 ring-2 ring-emerald-500/20 border-emerald-500;
   }
 
   .select-placeholder {
@@ -52,11 +55,11 @@
   }
 
   .select-menu {
-    @apply z-30! bg-white dark:bg-gray-900 rounded-xl my-2 px-2 py-1 min-h-[50px] border ring-1 border-gray-100 ring-gray-100 dark:border-gray-700 dark:ring-gray-700 shadow-[0px_48px_64px_-16px_rgba(0,0,0,0.25)];
+    @apply z-[9999]! bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-2xl my-2 px-2 py-1.5 min-h-[50px] border ring-1 border-emerald-900/10 ring-emerald-500/10 dark:border-emerald-500/20 dark:ring-emerald-500/20 shadow-[0px_24px_48px_-12px_rgba(2,44,34,0.18)];
   }
 
   .select-option {
-    @apply flex items-center justify-between py-2.5 px-2 font-semibold cursor-default rounded-md;
+    @apply flex items-center justify-between py-2.5 px-3 font-semibold cursor-default rounded-xl transition-colors hover:bg-emerald-50 dark:hover:bg-emerald-950/40;
   }
 
   .select-clear-indicator {

@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { useMiniSite } from '../MiniSiteContext'
 import LinkInBioTabs from '@/components/shared/LinkInBioTabs'
 import { Button, Input, Switcher, Slider } from '@/components/ui'
@@ -29,6 +29,7 @@ export default function HeaderPage() {
         setHeroBannerColor1,
         heroBannerColor2,
         setHeroBannerColor2,
+        saveChangesToBackend,
     } = useMiniSite()
 
     const handleProfileTitleChange = (val: string) => {
@@ -74,23 +75,57 @@ export default function HeaderPage() {
         }
     }
 
+    const [isSaving, setIsSaving] = useState(false)
+    const [saveMsg, setSaveMsg] = useState('')
+
+    const handleSave = async () => {
+        setIsSaving(true)
+        try {
+            await saveChangesToBackend()
+            setSaveMsg('Header saved!')
+        } catch {
+            setSaveMsg('Saved locally')
+        } finally {
+            setIsSaving(false)
+            setTimeout(() => setSaveMsg(''), 3000)
+        }
+    }
+
     return (
-        <div className="flex flex-col gap-6 w-full animate-in fade-in duration-300">
+        <div className="flex flex-col gap-4 w-full animate-in fade-in duration-300">
             {/* Page Title Header */}
-            <div>
-                <span className="text-xs font-bold tracking-wider text-primary uppercase">
-                    Mini Site Editor
-                </span>
-                <h2 className="font-bold text-gray-900 dark:text-gray-150 mt-1">
-                    Profile Header Settings
-                </h2>
+            <div className="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                    <span className="text-[10px] font-black tracking-widest text-primary uppercase">
+                        Mini Site Header
+                    </span>
+                    <h3 className="font-black text-gray-900 dark:text-gray-100 leading-tight">
+                        Profile Header Settings
+                    </h3>
+                </div>
+                <div className="flex items-center gap-2">
+                    {saveMsg && (
+                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
+                            {saveMsg}
+                        </span>
+                    )}
+                    <Button
+                        size="sm"
+                        variant="solid"
+                        loading={isSaving}
+                        onClick={handleSave}
+                        className="flex items-center gap-1.5 text-xs font-bold cursor-pointer"
+                    >
+                        <Icons.Save size={14} /> Save Header
+                    </Button>
+                </div>
             </div>
 
             {/* Shared Navigation Tabs */}
             <LinkInBioTabs />
 
             {/* Main Settings Card */}
-            <Card bodyClass="p-6 flex flex-col gap-6">
+            <Card bodyClass="p-4 sm:p-5 flex flex-col gap-5">
                 {/* Header Layout Type Selector */}
                 <div className="flex flex-col gap-2">
                     <label className="text-xs font-black text-gray-400 uppercase tracking-widest">Header Layout Style</label>

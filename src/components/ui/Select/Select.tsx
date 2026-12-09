@@ -194,7 +194,8 @@ function Select<
                         borderRadius,
                         boxShadow,
                         ...provided
-                    }) => ({ ...provided, zIndex: 50 }),
+                    }) => ({ ...provided, zIndex: 9999 }),
+                    menuPortal: (provided) => ({ ...provided, zIndex: 9999 }),
                     ...styles,
                 } as StylesConfig<Option, IsMulti, Group>
             }
@@ -206,6 +207,10 @@ function Select<
                 ClearIndicator: DefaultClearIndicator,
                 ...components,
             }}
+            menuPortalTarget={
+                typeof document !== 'undefined' ? document.body : null
+            }
+            menuPosition="fixed"
             {...field}
             {...rest}
         />

@@ -48,7 +48,7 @@ export function Problems() {
             <Badge className="mb-6 rounded-full bg-rose-500/10 text-rose-500 px-6 py-2 text-[10px] font-black tracking-[0.2em] uppercase border border-rose-500/20 shadow-sm">
               The Problem
             </Badge>
-            <h2 className="text-5xl sm:text-7xl font-black tracking-tight text-white mb-8">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-8">
               Sound familiar? <br />
               <span className="text-slate-500">You're not alone.</span>
             </h2>

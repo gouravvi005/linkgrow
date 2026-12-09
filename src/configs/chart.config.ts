@@ -15,9 +15,19 @@ export const apexLineChartDefaultOption: ApexOptions = {
         enabled: false,
     },
     stroke: {
-        width: 2.5,
+        width: 3,
         curve: 'smooth',
         lineCap: 'round',
+    },
+    grid: {
+        borderColor: 'rgba(6, 78, 59, 0.08)',
+        strokeDashArray: 4,
+    },
+    markers: {
+        size: 0,
+        hover: {
+            size: 6,
+        },
     },
     legend: {
         itemMargin: {
@@ -43,9 +53,9 @@ export const apexAreaChartDefaultOption = {
         type: 'gradient',
         gradient: {
             shadeIntensity: 1,
-            opacityFrom: 0.3,
-            opacityTo: 0.6,
-            stops: [0, 70, 100],
+            opacityFrom: 0.42,
+            opacityTo: 0.04,
+            stops: [0, 85, 100],
         },
     },
 }
@@ -62,10 +72,14 @@ export const apexBarChartDefaultOption: ApexOptions = {
     plotOptions: {
         bar: {
             horizontal: false,
-            columnWidth: '35px',
-            borderRadius: 4,
+            columnWidth: '42%',
+            borderRadius: 10,
             borderRadiusApplication: 'end',
         },
+    },
+    grid: {
+        borderColor: 'rgba(6, 78, 59, 0.08)',
+        strokeDashArray: 4,
     },
     colors: [...COLORS],
     dataLabels: {

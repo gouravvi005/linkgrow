@@ -290,6 +290,16 @@ const sidebarConfig: NavigationTree[] = [
         authority: [ADMIN],
         subMenu: [
             {
+                key: 'adminPanel.dashboard',
+                path: '/admin',
+                title: 'Admin Dashboard',
+                translateKey: 'nav.adminPanel.dashboard',
+                icon: 'analyticsIcon',
+                type: NAV_ITEM_TYPE_ITEM,
+                authority: [ADMIN],
+                subMenu: [],
+            },
+            {
                 key: 'adminPanel.userList',
                 path: '/concepts/users/user-list',
                 title: 'User Management',

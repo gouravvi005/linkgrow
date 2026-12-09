@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import { Button } from '@/components/landing/ui/button'
@@ -8,8 +9,16 @@ import { Logo } from './Logo'
 import { footerLinks } from '@/mock/landing-mock'
 
 export function Footer() {
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubscribed(true)
+    e.currentTarget.reset()
+  }
+
   return (
-    <footer className="bg-white border-t border-slate-100 pt-32 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <footer className="bg-white border-t border-slate-100 pt-20 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Premium Background Elements */}
       <div className="absolute top-0 right-0 -z-10 h-[400px] w-[400px] rounded-full bg-brand/5 blur-[100px]" />
       <div className="absolute bottom-0 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-accent/5 blur-[100px]" />
@@ -66,16 +75,17 @@ export function Footer() {
             <div className="col-span-2 sm:col-span-1">
               <h4 className="font-black text-foreground mb-8 uppercase tracking-[0.2em] text-[10px]">Stay in the Loop</h4>
               <p className="text-sm text-muted-foreground mb-6 font-medium">Join 20k+ creators getting our weekly growth tips.</p>
-              <form className="space-y-3">
+              <form className="space-y-3" onSubmit={handleSubscribe}>
                 <div className="relative group">
                   <input
                     type="email"
+                    required
                     placeholder="Email address"
                     className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand/20 focus:bg-white transition-all"
                   />
                 </div>
                 <Button type="submit" className="w-full rounded-2xl py-4 h-auto font-black shadow-lg shadow-brand/10">
-                  Join Newsletter
+                  {subscribed ? 'Subscribed ✓' : 'Join Newsletter'}
                 </Button>
               </form>
             </div>
@@ -86,7 +96,7 @@ export function Footer() {
           <p className="text-sm text-slate-400 font-bold">
             © {new Date().getFullYear()} Linkgrow Inc. Made with ❤️ for Creators.
           </p>
-          <div className="flex items-center gap-8 text-sm text-slate-400 font-bold">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-sm text-slate-400 font-bold">
             {footerLinks.legal.map((link) => (
               <Link key={link.label} href={link.href} className="hover:text-brand transition-colors">
                 {link.label.split(' ')[0]}

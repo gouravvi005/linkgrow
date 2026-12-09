@@ -9,7 +9,11 @@ import { getTheme } from '@/server/actions/theme'
 import { getLocale, getMessages } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Geist, Geist_Mono } from "next/font/google";
-import '@/assets/styles/app.css'
+/* Relative import keeps CSS @import resolution rooted at this file's directory (Turbopack). */
+import '../assets/styles/app.css'
+
+import StoreProvider from '@/store/StoreProvider'
+import QueryProvider from '@/providers/QueryProvider'
 
 export const metadata = {
   ...pageMetaConfig,
@@ -44,13 +48,17 @@ export default async function RootLayout({
         suppressHydrationWarning
       >
         <body suppressHydrationWarning>
-          <LocaleProvider locale={locale} messages={messages}>
-            <ThemeProvider locale={locale} theme={theme}>
-              <NavigationProvider navigationTree={navigationTree}>
-                {children}
-              </NavigationProvider>
-            </ThemeProvider>
-          </LocaleProvider>
+          <StoreProvider>
+            <QueryProvider>
+              <LocaleProvider locale={locale} messages={messages}>
+                <ThemeProvider locale={locale} theme={theme}>
+                  <NavigationProvider navigationTree={navigationTree}>
+                    {children}
+                  </NavigationProvider>
+                </ThemeProvider>
+              </LocaleProvider>
+            </QueryProvider>
+          </StoreProvider>
         </body>
       </html>
     </AuthProvider>
